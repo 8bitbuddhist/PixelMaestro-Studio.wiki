@@ -1,5 +1,7 @@
 You can change the program's settings by clicking *Edit* > *Settings*.
 
+![Settings](images/settings.png)
+
 ## Rendering Options
 *Rendering Options* control how Maestros are rendered to the screen. The *Pixel Size* and *Pixel Shape* options define the appearance of Pixels on the screen. The *Refresh Rate* defines how quickly the Maestro updates. This impacts how smooth animations appear.
 
