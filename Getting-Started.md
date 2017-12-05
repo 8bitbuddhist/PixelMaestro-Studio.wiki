@@ -1,0 +1,4 @@
+On startup, the application shows a blank window. Use the *File* menu to access different areas of the program such as the *Animation Editor* and various demos. Use the *Edit* menu to access the program's Settings. Use the *Help* menu to access documentation and other resources.
+
+## Navigating Workspaces
+Clicking on certain links in the *File* menu (such as a demo) opens a new *Workspace*. A Workspace is any screen that shows a running Maestro. After opening a Workspace, you can see details about the Workspace in the status bar at the bottom of the window. To close the current workspace, click *Close* in the File menu, or select another Workspace.
