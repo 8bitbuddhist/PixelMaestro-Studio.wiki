@@ -1,14 +1,14 @@
 Welcome to the PixelMaestro Studio wiki!
 
 ## What is PixelMaestro Studio?
-PixelMaestro Studio is a Qt-based desktop application for interacting with the [PixelMaestro library](https://github.com/Anewman2/PixelMaestro/) on a PC. PixelMaestro Studio lets you mix custom animations, control USB devices, save and load Maestro configurations, and more.
+PixelMaestro Studio is a Qt-based desktop frontend to the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro/). PixelMaestro Studio lets you mix custom animations, control USB devices, save and load Maestro configurations, and more.
 
 To learn more about PixelMaestro Studio, see the [Getting Started](Getting-Started.md) guide.
 
 ## Building PixelMaestro Studio
 ### Build Requirements
 - QT 5 with the QtSerialPort module
-- [PixelMaestro core library](https://github.com/Anewman2/PixelMaestro) (included as submodule)
+- [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro) (included as submodule)
 
 ### Build Instructions
 1. Install Qt 5 with the QtSerialPort module

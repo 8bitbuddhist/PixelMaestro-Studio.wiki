@@ -1,8 +1,6 @@
 The Animation Editor is an interactive tool for modifying a Maestro in real-time. When you open the Animation Editor, it displays a set of controls for changing the Maestro's settings. You can perform actions such as configuring Animations, adding Canvases, and editing Show Events.
 
-The output of the Animation Editor depends on your configuration in the Settings dialog. The Animation Editor will update any devices checked in the *Output devices* list, including connected USB devices. Checking *Main window* or *Detached window* opens a visual representation of the Maestro on your PC. If no devices are selected, you won't be able to see any changes to your Maestro.
-
-The controls are split into several tabs:
+Controls are split into four tabs:
 
 * [Section tab](#section-tab)
 * [Animation tab](#animation-tab)
@@ -14,21 +12,21 @@ The Section tab is where you customize Section-specific settings such as the gri
 
 ![Section Controls](images/section-controls.png)
 
-To modify a Section, you must first set it as the *Active Section*. Despite its name, the Active Section is determined by both the *Section* and *Layout* drop-down boxes. That is, if Section 1 and Layout 3 are selected, then the active Section is Section 1's third Layout. If the Layout box is set to "Base Section", then Section 1 becomes the active Section.
+To modify a Section, you must first set it as the *Active Section*. Despite its name, the Active Section can be a layer as determined by the two drop-down boxes next to "Active Section". If Section 1 and Layout 3 are selected, then the active Section is Section 1's third Layout. If the Layout box is set to "Base Section" (as shown in the image), then Section 1 becomes the active Section.
 
-If the active Section is a Layer, the *Mix Mode* and *Alpha* controls will become enabled. the Mix Mode specifies how the Layer blends with its parent Section, while the Alpha specifies how much blending will be applied (only if the Alpha Mix Mode is selected). These controls are only available for Layers.
+If the active Section is a Layer, the *Mix Mode* and *Alpha* controls will become enabled. Mix Mode specifies how the Layer blends with its parent Section, while Alpha specifies how much blending will be applied (only if the Alpha Mix Mode is selected).
 
 ### Animation Tab
-The Animation tab is where you set Animation-specific settings such as the color palette, the type of animation, and the speed. Some Animation types may cause additional controls to appear, which allow you to tweak parameters specific to that Animation type.
+The Animation tab is where you set Animation-specific settings such as the color palette, the type of animation, and the speed. Selecting certain Animations will cause additional controls to appear, allowing you to tweak parameters specific to that Animation.
 
-![Maestro Controls](images/animation-controls.png)
+![Animation Controls](images/animation-controls.png)
 
-#### Custom Color Palettes
-You can create your own custom color palettes in the Palette Editor. Click _Edit Palettes..._ in the Animation tab to open the Palette Editor dialog. You can select from the currently available palettes from the drop-down list on the top-left. You can edit individual colors in the currently selected palette by clicking on the color in the center of hte dialog. You can also delete the palette by clicking _Delete Palette_, or reset the entire palette set back to the defaults by clicking _Reset_.
+#### Customizing Color Palettes
+While PixelMaestro Studio comes with some default color palettes, you can create your own in the Palette Editor. Click _Edit Palettes..._ to open the Palette Editor dialog. You can select from a list of palettes using the drop-down list on the top-left. You can edit individual colors in the currently selected palette by clicking on the color in the center of hte dialog. You can delete a palette by clicking _Delete Palette_, or reset the entire palette set back to the default settings by clicking _Reset_.
 
 ![Palette Editor](images/palette-editor.png)
 
-To create a new palette, click _New Palette_. Enter a name for the new palette, the number of colors (i.e. the palette size), and the type of palette:
+To create a new palette, click _New Palette_. Enter a name for the new palette, the number of colors, and the type of palette:
 
 * **Blank** creates a palette where all the colors are black
 * **Random** creates a palette where each color is randomly generated
@@ -39,30 +37,53 @@ To create a new palette, click _New Palette_. Enter a name for the new palette, 
 Click _OK_ to save your new palette. You can now select the palette in the Animation tab.
 
 ### Canvas Tab
-The Canvas tab is where you create and customize a Canvas. You can draw shapes, create videos, and even load images from your PC.
+The Canvas tab is where you create and customize a Canvas. Canvases let you draw shapes, display pictures, and even play animations.
 
-![Canvas Tab](images/canvas-tab.png)
+![Canvas Tab](images/canvas-controls.png)
 
-To load an image, click the _Load Image..._ button. This supports common image formats such as PNG, JPEG, and GIF. If the image is animated, each frame will be imported into the Canvas and the Canvas will auto-play the animation.
+To load an image, click the _Load Image..._ button. This supports common image formats such as PNG, JPEG, and GIF. If the image is animated, the Canvas will auto-play the animation.
 
-When drawing shapes, you will need to specify x and y values for the shape's origin and any other properties that require coordinates. Selecting a shape enables the required fields and disables the rest. For shapes that support it, click _Fill_ to enable filling the shape instead of simply drawing the outline. If you're using a color canvas, click the _Color..._ button to select the color that the shape is drawn in. When you're ready to draw, click the _Draw_ button.
+**Note:** The quality of the final image depends on the type of Canvas. Color Canvases provide the best accuracy.
+
+#### Drawing Shapes
+When drawing a shape, you may need to specify coordinates such as the starting point and size. The Canvas uses a standard Cartesian coordinate (x/y) system, with the origin (0,0) starting in the top-left corner and increasing as you move away from the corner. For example, the point (2, 5) is 2 pixels to the right of the origin and 5 pixels down.
+
+The coordinate boxes are found on the right-hand side of the Drawing Tools area, starting with the _Origin_.
+
+* The _Origin_ is the shape's starting point. In most cases this is the top-left corner, but for circles this is the center.
+* The _Target_ is the shape's ending point.
+	- For lines and rectangles, this is the furthest point from the origin.
+	- For circles, this is the radius.
+	- For triangles, this is the location of the triangle's second corner.
+* For triangles, _Target 2_ is the location of the triangle's third corner.
+
+Selecting a shape enables the required fields and disables the other fields. Checking the _Fill_ box fills the shape, while leaving it empty draws only the shape's outline.
+
+For color and palette canvases, you will need to select a color before drawing a shape. For color canvases, click the _Color..._ button to open a color picker. For palette canvases, use the palette drop-down to select from the list of color palettes. Click on the color you want to use to set it as the drawing color.
+
+**Tip:** Palette canvases can use the same palettes as Animations.
+
+When you're ready to draw, click the _Draw_ button.
 
 #### Frame Editing
-By default, Canvases with multiple frames will auto-play each frame at the Canvas' _Frame Rate_. If you want to edit a specific frame, check _Frame Edit Mode_ to stop the auto-play. Use the _Current Frame_ box to jump to the index of the frame you want to edit. When you want to play the video again, uncheck _Frame Edit Mode_.
+By default, Canvases with multiple frames will auto-play each frame at the Canvas' _Frame Rate_. If you want to edit a specific frame, check _Frame Edit Mode_ to stop the auto-play. Use the _Current Index_ box to jump to the index of the frame you want to edit. When you want to play the animation again, uncheck _Frame Edit Mode_.
 
 ### Show Tab
-The Show tab lets you edit and mix your own Shows. Shows let you queue actions to play at a later point in the program's runtime.
+The Show tab lets you edit and mix your own Shows. Shows let you queue actions to run at a later point in the program's runtime.
 
-The Show tab presents two lists: the _Event History_ and the _Event List_. When a Show is enabled, each and every action in the Animation Editor generates an Event that appears in the Event History. These Events can then be assigned a runtime and moved into the Event List, and when the program's runtime passes the Event's time the Event will run.
+The Show tab presents two lists: the _Event History_ and the _Event List_. When a Show is enabled, every action you perform in the Animation Editor generates an Event that appears in the Event History. These Events can then be assigned a start time and added to the Event List. When the program's runtime exceeds the Event's start time, the Event runs.
 
-First, select a _Timing Method_ from the drop-down list. Absolute timing tracks time from when the Animation Editor was opened, while relative timing tracks time since the last Event was ran. While using relative timing, you can check _Loop Events_ to start the Show over after the last Event is executed.
+First, select a _Timing Method_ from the drop-down list. Absolute timing tracks time since the Animation Editor was opened, and relative timing tracks time since the last Event ran. While using relative timing, you can check _Loop Events_ to start the Show over after the last Event runs.
 
-To add an Event to the Show, select one or more Events from the Event History. Enter the time you want the Event(s) to run in the _Event Time_ box. The _Current Time_ box is available as a convenience and shows the time since you opened the Animation Editor. Click _Add >_ to add the Events with the specified time to the Event List. When the Current Time reaches the Event time, the Event(s) will automatically execute.
+To add an Event to the Show, select one or more Events from the Event History. Enter the time you want the Event(s) to run in the _Event Time_ box. As a convenience, the _Absolute Time_ and _Relative Time_ boxes show the time since the Animation Editor was opened and the time since the last Event ran, respectively. Click _Add >_ to add the Event(s) with the specified time to the Event List. Events that have already ran will appear gray, while pending events will appear white.
 
-![Show Events](images/show-events.png)
+![Show Events](images/show-controls.png)
 
 #### Event Editing
-You can only generate Events in the Event History by performing actions in the Animation Editor. If you want to generate Events without actually modifying the Maestro, check _Event Edit Mode_ to prevent any actions performed from affecting the Maestro. This lets you generate Events by using the Animation Editor without actually changing any settings. When you want to modify the Maestro again, simply uncheck _Event Edit Mode_.
+To generate Events without actually changing the Maestro, check _Event Edit Mode_. This prevents any actions from affecting the Maestro. When you want to modify the Maestro again, simply uncheck _Event Edit Mode_.
 
 ### Saving and Loading Configurations
 You can save the current Maestro configuration to a file by clicking *File* > *Save...*. Likewise, you can open a Maestro configuration using *File* > *Open...*. This file can be copied to any device running PixelMaestro.
+
+### Controlling USB Devices
+If you selected a USB device as an output device in the [*Settings*](Settings.md) dialog, the Animation Editor automatically connects to the device and sends commands to the device. Commands are sent as soon as they're performed (unless Edit Show mode is enabled). The device must be actively listening for PixelMaestro Cues. For an example on doing this with Arduino, see the Arduino example folder distributed with the PixelMaestro core library.
