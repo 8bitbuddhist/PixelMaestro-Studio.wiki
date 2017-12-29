@@ -1,7 +1,7 @@
 Welcome to the PixelMaestro Studio wiki!
 
 ## What is PixelMaestro Studio?
-PixelMaestro Studio is a Qt-based desktop frontend to the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro/). PixelMaestro Studio lets you mix custom animations, control USB devices, save and load Maestro configurations, and more.
+PixelMaestro Studio is a Qt-based desktop frontend to the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro/). PixelMaestro Studio lets you mix animations in real-time, control USB devices, save and load configurations, and more.
 
 To learn more about PixelMaestro Studio, see the [Getting Started](Getting-Started.md) guide.
 
