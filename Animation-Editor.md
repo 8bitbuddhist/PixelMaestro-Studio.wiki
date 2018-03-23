@@ -45,7 +45,7 @@ The Section tab is where you set Section-specific settings such as the grid size
 
 ### Setting the Active Section
 
-To interact with a Section or Layer, you must first set it as the *Active Section*. Despite its name, the Active Section can be either a Section or a Layer. You can set the Active Section using the _Active Section_ and _Active Layer_ drop-down menus in the Section tab.
+To interact with a Section or Layer, you must first set it as the *Active Section*. Almost all actions in the Animation Editor modify the Active Section. Despite its name, the Active Section can be either a Section or a Layer. You can set the Active Section using the _Active Section_ and _Active Layer_ drop-down menus in the Section tab.
 
 For example, if Section 1 and Layer 3 are selected in the drop-downs, then the active Section is Section 1's third Layer. If the Layer box is set to "Base Section" (as shown in the image), then Section 1 becomes the active Section.
 
@@ -57,7 +57,7 @@ The _Layers_ text box lets you change the number of Layers belonging to the Sect
 
 ### Layer Settings
 
-The _Active Layer_ specifies the Section/Layer that is currently in focus. Almost all actions in the Animation Editor modify the Active Section. If you want to make a Layer the Active Section, select the Layer from this drop-down box. Otherwise, select _Base Section_.
+The _Active Layer_ specifies the Section/Layer combination currently in focus. If you want to make a Layer the Active Section, select the Layer from this drop-down box. Otherwise, select _Base Section_.
 
 The _Mix Mode_ and _Alpha_ controls are only enabled when the Active Section is a Layer. Mix Mode specifies how the Layer blends with its parent Section, while Alpha specifies how much blending will be applied (only if the Alpha Mix Mode is selected).
 
@@ -65,13 +65,13 @@ The _Mix Mode_ and _Alpha_ controls are only enabled when the Active Section is 
 
 The _Grid Size_ changes the horizontal and vertical dimensions of the Section. Dimensions are measured in individual pixels. Layers and Canvases automatically scale to fit these dimensions.
 
-_Scroll_ lets you scroll the Active Section along the x and y axes. Each box sets the amount of time needed to complete a scroll along either axis in milliseconds. For example, a value of `1000` in the first text box means it takes 1 second to scroll the Section once along the x axis. These numbers can be negative.
+_Scroll_ lets you scroll the Active Section along the x and y axes. Each box sets the amount of time needed to complete a scroll along either axis in milliseconds. For example, a value of `1000` in the first text box means it takes 1 second to scroll the Section once along the x axis. Making either number negative changes the direction of the scroll.
 
 _Offset_ lets you shift the Section a certain number of pixels along the x and y axes. This is disabled while _Scroll_ is set.
 
 ## Animation Tab
 
-The Animation tab is where you set Animation-specific settings such as the type of animation, the color palette, and other options. Selecting certain Animations will cause additional controls to appear, allowing you to tweak parameters specific to that Animation.
+The Animation tab is where you set Animation-specific settings such as the type of animation, the color palette, and the animation timing. Selecting certain Animations will cause additional controls to appear, allowing you to tweak parameters specific to that Animation.
 
 ![Animation Controls](images/animation-controls.png)
 
@@ -81,7 +81,7 @@ Select an Animation using the _Animation Type_ drop-down. You can also customize
 
 - _Orientation_: Whether the Animation moves horizontally or vertically
 - _Reverse_: Whether to run the Animation forwards or in reverse
-- _Fade_: Whether to transition between colors or jump to the next
+- _Fade_: Whether to gradually transition or jump between colors
 
 The _Color Palette_ drop-down lets you set the colors used to render the Animation.
 
