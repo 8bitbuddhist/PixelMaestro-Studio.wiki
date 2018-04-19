@@ -4,30 +4,59 @@ You can change the program's settings by clicking *Edit* > *Preferences*.
 
 ![Preferences](images/preferences.png)
 
-## Rendering Options
-*Rendering Options* control how the Maestro is rendered to the screen. The *Pixel Size* and *Pixel Shape* options define the appearance of Pixels on the screen. The *Refresh Rate* defines how quickly the Maestro updates. This impacts how smooth animations appear.
+## Contents
 
-**Tip:** For best performance, set the Pixel Size to *Full* and the Pixel Shape to *Square*.
+<!-- TOC START min:1 max:5 link:true update:true -->
+  - [Contents](#contents)
+  - [Animation Editor Options](#animation-editor-options)
+    - [Sections](#sections)
+    - [Pause on Start](#pause-on-start)
+    - [Save Session on Close](#save-session-on-close)
+  - [Rendering Options](#rendering-options)
+    - [Displays](#displays)
+    - [Pixel Size](#pixel-size)
+    - [Pixel Shape](#pixel-shape)
+    - [Refresh Interval](#refresh-interval)
+
+<!-- TOC END -->
 
 ## Animation Editor Options
-*Animation Editor Options* control options specific to the Animation Editor. The *Sections* option sets the number of Sections assigned to the Maestro when opening the Animation Editor. Sections are drawn in order from left to right.
+
+*Animation Editor Options* control options specific to the Animation Editor.
+
+### Sections
+
+The *Sections* option sets the number of Sections assigned to the Maestro. These Sections get allocated when the Animation Editor first opens. When the Maestro is displayed in a window, Sections are displayed in order from left to right.
 
 ### Pause on Start
-The *Pause on start* option automatically pauses the Maestro when the Animation Editor opens. This is used in case you want to create a Show and want to preserve the runtime while you edit events. You can resume the Maestro at any time by opening the Show tab in the Animation Editor.
 
-## Output Options
+*Pause on start* automatically pauses the Maestro when the Animation Editor opens. This is useful in case you want to create a Show and want to preserve the runtime while you add Events. You can resume the Maestro at any time by opening the Show tab in the Animation Editor and clicking the play button.
 
-This section controls how the Maestro is rendered to the screen and to serial devices.
+### Save Session on Close
+
+*Save session on close* automatically saves your current Maestro configuration whenever you exit PixelMaestro Studio. This configuration is automatically loaded the next time you open the program.
+
+## Rendering Options
+
+This section controls how the Maestro is displayed on the screen.
 
 ### Displays
 
-There are two options for displaying a Maestro on the screen: in the same window as the Maestro controls, and/or in a separate window.
+There are two options for displaying a Maestro on-screen: in the same window as the Maestro controls, and in a separate window.
 
 * *Main window* displays the Maestro above the Animation Editor controls.
-* *Detached window* displays the Maestro in a separate popup window.
+* *Separate window* displays the Maestro in an external window.
 
-### Serial Devices
+### Pixel Size
 
-This list displays devices connected via USB. You can select any USB device currently attached to your PC or type in a custom port, and any actions performed in the Animation Editor will be sent to the device (assuming it can be successfully opened).
+*Pixel size* determines how large each individual pixel is.
 
-**Tip:** To learn how to configure a device for PixelMaestro, see the PixelMaestro documentation or one of the example Arduino sketches.
+### Pixel Shape
+
+*Pixel shape* determines the shape of each individual pixel.
+
+### Refresh Interval
+
+*Refresh interval* determines the amount of time (in milliseconds) between Maestro refreshes. This mostly affects the smoothness of animations.
+
+**Tip:** For best performance, set the pixel size to *Full* and the pixel shape to *Square*.

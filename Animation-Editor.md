@@ -1,53 +1,69 @@
-The Animation Editor is an interactive tool for modifying a Maestro in real-time. You can perform actions such as configuring Animations, adding Canvases, and editing Show Events.
+The Animation Editor is an interactive tool for controlling an LED grid. Here you can edit the LED grid, control USB devices, and more.
 
 ## Contents
 
 <!-- TOC START min:2 max:5 link:true update:true -->
-  - [Contents](#contents)
+- [Contents](#contents)
+- [Layout](#layout)
   - [Maestro Viewport](#maestro-viewport)
-  - [Section Tab](#section-tab)
-    - [Setting the Active Section](#setting-the-active-section)
-    - [Section Settings](#section-settings)
-    - [Layer Settings](#layer-settings)
-    - [General Settings](#general-settings)
-  - [Animation Tab](#animation-tab)
-    - [Choosing an Animation](#choosing-an-animation)
-    - [Setting Timers](#setting-timers)
-    - [Customizing Color Palettes](#customizing-color-palettes)
-  - [Canvas Tab](#canvas-tab)
-    - [Loading Images](#loading-images)
-    - [Drawing](#drawing)
-      - [Specifying Coordinates](#specifying-coordinates)
-      - [Free Drawing](#free-drawing)
-    - [Managing Animations](#managing-animations)
-    - [Clearing the Canvas](#clearing-the-canvas)
-  - [Show Tab](#show-tab)
-    - [Selecting a Timing Mode](#selecting-a-timing-mode)
-    - [Modifying the Event List](#modifying-the-event-list)
-    - [Locking the Maestro](#locking-the-maestro)
-    - [Controlling Maestro Playback](#controlling-maestro-playback)
-  - [Saving and Loading Configurations](#saving-and-loading-configurations)
-  - [Controlling USB Devices](#controlling-usb-devices)
+  - [Maestro Controller](#maestro-controller)
+- [Section Tab](#section-tab)
+  - [Setting the Active Section](#setting-the-active-section)
+  - [Section Settings](#section-settings)
+  - [Layer Settings](#layer-settings)
+  - [General Settings](#general-settings)
+- [Animation Tab](#animation-tab)
+  - [Choosing an Animation](#choosing-an-animation)
+  - [Setting Timers](#setting-timers)
+  - [Customizing Color Palettes](#customizing-color-palettes)
+- [Canvas Tab](#canvas-tab)
+  - [Loading Images](#loading-images)
+  - [Drawing](#drawing)
+    - [Specifying Coordinates](#specifying-coordinates)
+    - [Free Drawing](#free-drawing)
+  - [Managing Animations](#managing-animations)
+  - [Clearing the Canvas](#clearing-the-canvas)
+- [Show Tab](#show-tab)
+  - [Selecting a Timing Mode](#selecting-a-timing-mode)
+  - [Modifying the Event List](#modifying-the-event-list)
+  - [Locking the Maestro](#locking-the-maestro)
+  - [Controlling Maestro Playback](#controlling-maestro-playback)
+- [Devices Tab](#devices-tab)
+  - [Connecting to a Device](#connecting-to-a-device)
+    - [Enabling Live Updates](#enabling-live-updates)
+    - [Storing Configurations on a Device](#storing-configurations-on-a-device)
 
 <!-- TOC END -->
 
-## Maestro Viewport
+## Layout
 
-The top half of the screen displays output from the Maestro. Each Section managed by the Maestro is displayed in order from left to right. The currently focused (or _active_) Section is displayed with a white border (light gray if a Layer is active) while the remaining Sections have dark gray borders.
+When you first run PixelMaestro Studio, the Animation Editor is split into two halves: the _Maestro Viewport_, and the _Maestro Controller_.
+
+### Maestro Viewport
+
+The Maestro Viewport displays a virtual output of the LED grid. Each of the Maestro's Sections is displayed in order from left to right. The Section that currently has focus (known as the _Active Section_) is displayed with a white border, or a light gray border if one of its Layers is active.
 
 **Note**: The Maestro Viewport may not be visible if _Main Window_ is not selected as an output in the [Preferences](#Preferences) screen.
 
+### Maestro Controller
+
+The Maestro Controller is a group of controls used to modify the Maestro. It's used for everything from changing the size of the grid to controlling USB devices.
+
+The Controller is split into five tabs, each of which contains controls relevant to a particular PixelMaestro component. Each of these tabs is discussed below in detail.
+
 ## Section Tab
 
-The Section tab is where you set Section-specific settings such as the grid size, scroll/offset, and number of layers.
+The Section tab is where you set Section-specific settings such as the grid size, the number of Layers, and whether to scroll or offset the Section.
 
 ![Section Controls](images/section-controls.png)
 
 ### Setting the Active Section
 
-To interact with a Section or Layer, you must first set it as the *Active Section*. Almost all actions in the Animation Editor modify the Active Section. Despite its name, the Active Section can be either a Section or a Layer. You can set the Active Section using the _Active Section_ and _Active Layer_ drop-down menus in the Section tab.
+To interact with a Section or Layer, you must first set it as the *Active Section*. Almost all actions in the Animation Editor modify the Active Section. Despite its name, the Active Section can be either a Section or a Layer. You can change the Active Section using the _Active Section_ and _Active Layer_ drop-down menus in the Section tab.
 
-For example, if Section 1 and Layer 3 are selected in the drop-downs, then the active Section is Section 1's third Layer. If the Layer box is set to "Base Section" (as shown in the image), then Section 1 becomes the active Section.
+For example, if Section 0 and Layer 3 are selected in the drop-downs, then the active Section is the third Layer of the Maestro's first Section. If the Layer box is set to "Base Section" (as shown in the image), then Section 0 becomes the active Section.
+
+**Note:** Section counting starts from 0, but Layer counting starts from 1.
 
 ### Section Settings
 
@@ -65,7 +81,7 @@ The _Mix Mode_ and _Alpha_ controls are only enabled when the Active Section is 
 
 The _Grid Size_ changes the horizontal and vertical dimensions of the Section. Dimensions are measured in individual pixels. Layers and Canvases automatically scale to fit these dimensions.
 
-_Scroll_ lets you scroll the Active Section along the x and y axes. Each box sets the amount of time needed to complete a scroll along either axis in milliseconds. For example, a value of `1000` in the first text box means it takes 1 second to scroll the Section once along the x axis. Making either number negative changes the direction of the scroll.
+_Scroll_ lets you scroll the Active Section along the x and y axes. Each box sets the amount of time needed to complete a scroll along either axis in milliseconds. For example, a value of `1000` in the first text box means it takes 1000 milliseconds (or 1 second) to scroll the Section once along the x axis. Making either number negative changes the direction of the scroll.
 
 _Offset_ lets you shift the Section a certain number of pixels along the x and y axes. This is disabled while _Scroll_ is set.
 
@@ -87,7 +103,7 @@ The _Color Palette_ drop-down lets you set the colors used to render the Animati
 
 ### Setting Timers
 
-The _Refresh Interval_ sets the amount of time (in milliseconds) between Animation cycles. A cycle is the amount of time needed for a pixel to change from one color to the next. For example, a Blink Animation with a Timer set to 1000 means a single blink will take 2 seconds to complete (1 second to cycle to black, and 1 more second to cycle back to the starting color).
+The _Cycle Interval_ sets the amount of time (in milliseconds) between Animation cycles. A cycle is the amount of time needed for a pixel to change from one color to the next. For example, a Blink Animation with a Timer set to 1000 means a single blink will take 2 seconds to complete (1 second to cycle to black, and 1 more second to cycle back to the starting color).
 
 The _Delay Interval_ sets the amount of time (in milliseconds) to wait before starting a cycle. This only works when _Fade_ is checked.
 
@@ -110,7 +126,7 @@ Click _OK_ to save your new palette. You can now select the palette in the Anima
 
 ## Canvas Tab
 
-The Canvas tab is where you create and customize a Canvas. Canvases let you draw shapes, load pictures, and even display animated images.
+The Canvas tab is where you draw shapes, load pictures, and run animated images on your Maestro. The Canvas sits on a separate layer from Animations, allowing you to display both at the same time.
 
 ![Canvas Tab](images/canvas-controls.png)
 
@@ -126,15 +142,15 @@ The _Drawing Tools_ box provides controls for drawing shapes and text onto the C
 
 For shapes that support it, check the _Fill_ box to fill the shape, or leave it blank to draw the shape's outline.
 
-For Color and Palette Canvases, you will need to select a color before drawing a shape. For color Canvases, click the _Color..._ button to open a color picker. For palette canvases, use the palette drop-down to select from the list of color palettes. Click on the color you want to use to set it as the drawing color.
+You will need to select a color before drawing a shape. Select a Palette using the _Color Palette_ drop-down. Then, click on the color you want to use to set it as the drawing color. To clear a pixel, click the **X** button at the far left of the color list. This sets the active color to transparent. You can "draw" using this transparent color in order to erase parts of the Canvas.
 
-**Tip:** Palette canvases use the same palettes as Animations.
+**Tip:** Canvases have access to the same Palettes as Animations, but they can only use a maximum of 255 colors (instead of 256). The last color is reserved for transparency.
 
 When you're ready to draw, click the _Draw_ button.
 
 #### Specifying Coordinates
 
-When drawing a shape, you will need to specify coordinates for the location and size of the shape. The Canvas uses a standard Cartesian coordinate system with the origin (0,0) starting in the top-left corner and increasing as you move away from the corner. For example, the point (2, 5) is 2 pixels to the right of the origin and 5 pixels down.
+When drawing a shape, you will need to specify coordinates for the location and size of the shape. The Canvas uses a standard [Cartesian coordinate system](https://en.wikipedia.org/wiki/Cartesian_coordinate_system) with the origin (0,0) starting in the top-left corner and increasing as you move away from the corner. For example, the point (2, 5) is 2 pixels to the right of the origin and 5 pixels down.
 
 The coordinate boxes are found on the right-hand side of the Drawing Tools box:
 
@@ -147,7 +163,7 @@ The coordinate boxes are found on the right-hand side of the Drawing Tools box:
 
 #### Free Drawing
 
-You can also draw directly onto a Canvas by selecting the brush icon and clicking directly on the Section with the left mouse button. Use the right mouse button to erase.
+You can draw directly onto a Canvas by selecting the brush icon and clicking directly on the Section with the left mouse button. Use the right mouse button to erase.
 
 ### Managing Animations
 
@@ -189,9 +205,28 @@ The Show tab also provides tools for controlling the Maestro's running state. Th
 
 The _Resync Timers_ button resets each timer-based component back to its initial timer state. Timers trigger by comparing the current time to the last time they were executed, and this may cause some timers to fall out of sync. This button lets you remove synchronization differences by resetting every timer's last run time to 0.
 
-## Saving and Loading Configurations
-You can save the current Maestro configuration to a file by clicking *File* > *Save...*. Likewise, you can open a Maestro configuration using *File* > *Open...*.
+## Devices Tab
 
-## Controlling USB Devices
+The Devices Tab is where you can connect to and configure devices over USB or serial. You can upload your Maestro's configuration to a connected device and upload configuration changes in real-time (known as _live updates_). This tab is also where you can see your entire Maestro configuration.
 
-If you have configured output devices in the [*Preferences*](Preferences.md) dialog, the Animation Editor automatically connects to and sends commands to each device. Commands are sent as soon as they're performed (unless the Maestro is locked). The device must be actively listening for PixelMaestro Cues. For an example on doing this with an Arduino, see the Arduino example folder distributed with the PixelMaestro core library.
+![Device tab](images/device-controls.png)
+
+### Connecting to a Device
+
+To connect to a device, select the port that the device is connected on from the drop-down and click _Connect_. You can also type a port directly into the drop-down. If the connection was successful, the device appears in the list box below. Otherwise, an error message is displayed.
+
+Clicking on a device in the device list enables the _Device Settings_ controls, which let you configure and interact with the device. To disconnect the device, click _Disconnect_.
+
+#### Enabling Live Updates
+
+Live updates send changes to a device whenever you perform an action in the Animation Editor. As you change the Maestro on your computer, the same changes are sent in real-time to each device configured to support live updates. If the device is configured to receive these actions, it will perform the action on its own Maestro. For a demo, see the example [USB Arduino sketch](https://github.com/8bitbuddhist/PixelMaestro/blob/master/examples/arduino/NeoPixel/USB.cpp) included with the PixelMaestro library.
+
+#### Storing Configurations on a Device
+
+Live updates don't persist after the device is rebooted. To store a Maestro configuration permanently, you will need to use the _Upload Cuefile_ button.
+
+The _Upload Cuefile_ button sends the entire Maestro configuration (called a `Cuefile`) to a device all at once. It sends a special signal that prompts the device to store the Cuefile in long-term memory rather than RAM. In the case of an Arduino, this is the [EEPROM](https://www.arduino.cc/en/Reference/EEPROM). The Arduino copies the entire file to EEPROM, where it then reads and executes the Cuefile on each boot.
+
+To upload a Cuefile, select your device in the Device List. The _Device capacity_ text box shows the storage capacity of the ROM in bytes. This defaults to 1024, but you can change it to match your device. The _Cuefile size_ is the total size of your current Maestro configuration (the Cuefile) in bytes. Click _Preview Cuefile_ to see the contents of the Cuefile, or click _Upload Cuefile_ to send the Cuefile to the device. You can find a sample [Arduino sketch](https://github.com/8bitbuddhist/PixelMaestro/blob/develop/examples/arduino/NeoPixel/USB.cpp) in the PixelMaestro library.
+
+If the Cuefile is almost the same size as the device's memory, the Cuefile size text box is highlighted in orange. If it exceeds the total capacity, the box is highlighted in red. You can still upload the Cuefile, but it will get truncated and some settings won't apply.
