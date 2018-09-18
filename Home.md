@@ -29,7 +29,3 @@ If your distro doesn't provide a recent version of Qt, download and install the 
 2. Clone the repository to a folder on your computer
 3. Navigate to the newly created repository folder and use `git submodule init` and `git submodule update` to fetch the PixelMaestro core library.
 4. Open the `PixelMaestro_Studio.pro` file in Qt Creator, or use Qmake to build the project.
-
-## Donate
-
-If you find this project useful, cool, or just plain interesting, consider [making a donation](https://www.patreon.com/bePatron?c=1348704).

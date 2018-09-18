@@ -1,4 +1,4 @@
-PixelMaestro Studio's main feature is the [Animation Editor](Animation-Editor.md), which is a visual tool for interacting with the LED grid. When you first open PixelMaestro Studio, the Animation Editor creates a new Maestro with a default animation. You can use the controls at the bottom of the screen to change the Maestro.
+PixelMaestro Studio's main feature is the [Animation Editor](Animation-Editor), which is a visual tool for interacting with the LED grid. When you first open PixelMaestro Studio, the Animation Editor creates a new Maestro with a default animation. You can use the controls at the bottom of the screen to change the Maestro.
 
 ## Important Information
 
