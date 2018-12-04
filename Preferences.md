@@ -1,62 +1,65 @@
-You can change the program's settings by clicking *Edit* > *Preferences*.
-
-**Note:** You will need to open a new Maestro after changing any settings.
+The Preferences dialog lets you change several options in PixelMaestro Studio.
 
 ![Preferences](images/preferences.png)
 
 ## Contents
 
-<!-- TOC START min:1 max:5 link:true update:true -->
-  - [Contents](#contents)
-  - [Animation Editor Options](#animation-editor-options)
-    - [Sections](#sections)
-    - [Pause on Start](#pause-on-start)
-    - [Save Session on Close](#save-session-on-close)
-  - [Rendering Options](#rendering-options)
-    - [Displays](#displays)
-    - [Pixel Size](#pixel-size)
-    - [Pixel Shape](#pixel-shape)
-    - [Refresh Interval](#refresh-interval)
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-<!-- TOC END -->
+- [Contents](#contents)
+- [Animation Editor Options](#animation-editor-options)
+	- [Sections](#sections)
+	- [Pause on Start](#pause-on-start)
+	- [Save Session on Close](#save-session-on-close)
+	- [Event History Max Size](#event-history-max-size)
+- [Rendering Options](#rendering-options)
+	- [Displays](#displays)
+	- [Pixel Shape](#pixel-shape)
+	- [Refresh Interval](#refresh-interval)
+
+<!-- /TOC -->
+
+To open the Preferences dialog, click *Edit* > *Preferences*.
+
+**Note:** Some settings will require you to relaunch PixelMaestro Studio (or just load a new Maestro) before applying.
 
 ## Animation Editor Options
 
-*Animation Editor Options* control options specific to the Animation Editor.
+The *Animation Editor Options* let you configure the Animation Editor's appearance and behavior.
 
 ### Sections
 
-The *Sections* option sets the number of Sections assigned to the Maestro. These Sections get allocated when the Animation Editor first opens. When the Maestro is displayed in a window, Sections are displayed in order from left to right.
+*Sections* sets the number of Sections available for editing. Sections are displayed in the top half of the Animation Editor in order from left to right.
 
 ### Pause on Start
 
-*Pause on start* automatically pauses the Maestro when the Animation Editor opens. This is useful in case you want to create a Show and want to preserve the runtime while you add Events. You can resume the Maestro at any time by opening the Show tab in the Animation Editor and clicking the play button.
+When checked, *Pause on start* automatically opens the Animation Editor in a paused state. This is useful if you want to edit a Show, but don't want the timer running in the background. You can resume playback at any time by clicking the play/pause button in the center of the Animation Editor.
 
 ### Save Session on Close
 
-*Save session on close* automatically saves your current Maestro configuration whenever you exit PixelMaestro Studio. This configuration is automatically loaded the next time you open the program.
+*Save session on close* saves your Animation Editor configuration when you exit PixelMaestro Studio. This configuration is automatically loaded the next time you open the program.
+
+### Event History Max Size
+
+The maximum number of events to store in the Event History. This is useful when creating and editing Shows.
 
 ## Rendering Options
 
-This section controls how the Maestro is displayed on the screen.
+_Rendering Options_ control how the Maestro is displayed on the screen.
 
 ### Displays
 
-There are two options for displaying a Maestro on-screen: in the same window as the Maestro controls, and in a separate window.
+There are two options for displaying a Maestro on-screen: in the same window as the editor controls, and in a separate window.
 
 * *Main window* displays the Maestro above the Animation Editor controls.
-* *Separate window* displays the Maestro in an external window.
-
-### Pixel Size
-
-*Pixel size* determines how large each individual pixel is.
+* *Separate window* displays the Maestro in an independent window.
 
 ### Pixel Shape
 
-*Pixel shape* determines the shape of each individual pixel.
+*Pixel shape* changes the shape of each individual pixel.
+
+**Tip:** For best performance, set the pixel shape to *Square*.
 
 ### Refresh Interval
 
-*Refresh interval* determines the amount of time (in milliseconds) between Maestro refreshes. This mostly affects the smoothness of animations.
-
-**Tip:** For best performance, set the pixel size to *Full* and the pixel shape to *Square*.
+The *Refresh Interval* is the amount of time (in milliseconds) between Maestro refreshes. A lower refresh interval provides smoother animations at the cost of increased CPU usage.

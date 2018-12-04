@@ -1,17 +1,19 @@
-PixelMaestro Studio's main feature is the [Animation Editor](Animation-Editor), which is a visual tool for interacting with the LED grid. When you first open PixelMaestro Studio, the Animation Editor creates a new Maestro with a default animation. You can use the controls at the bottom of the screen to change the Maestro.
+PixelMaestro Studio is an interactive tool and editor for the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro). If you're new to PixelMaestro, visit the [PixelMaestro wiki](https://github.com/8bitbuddhist/PixelMaestro/wiki) for more information.
 
-## Important Information
+## Opening the Program
 
-PixelMaestro Studio is built on the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro). If you're unsure about a particular term or concept, refer to the [PixelMaestro wiki](https://github.com/8bitbuddhist/PixelMaestro/wiki) for more information.
+When you first open PixelMaestro Studio, the Animation Editor opens and displays a blank Maestro. You can use the controls at the bottom of the screen to edit the Maestro, enable Animations or Canvases, or connect to USB devices.
 
 ## Saving and Loading Files
 
-To save your current configuration, click *File* > *Save* and enter a name for the file. Configurations are saved to `Cuefiles`, which have the extension `.pmc`. Opening a Cuefile will overwrite your current Maestro with the Maestro defined in the Cuefile. You can find several example Cuefiles [here](https://github.com/8bitbuddhist/PixelMaestro-Studio/tree/develop/examples).
+Maestros can be saved to files on your computer (known as _Cuefiles_). To save your current configuration, click *File* > *Save* and enter a filename. Cuefiles have the extension `.pmc`.
+
+To open a Cuefile, click _File_ > _Open_ and select a file with a `.pmc` extnesion. You can find several example Cuefiles [here](https://github.com/8bitbuddhist/PixelMaestro-Studio/tree/develop/examples).
 
 ## Changing Preferences
 
-To edit the program's [preferences](Preferences.md), click *Edit* > *Preferences*. Here you can change how the Maestro appears on-screen, how many Sections it has, and whether to auto-save your session each time you close the program.
+To change the apperance and behavior of PixelMaestro Studio, click [*Edit* > *Preferences*](Preferences).
 
 ## Accessing Documentation
 
-To access the PixelMaestro Studio Wiki and other documentation resources, click *File* > *Help*.
+If you need help, click _File_ > _Help_ to access the online wiki and other documentation resources.

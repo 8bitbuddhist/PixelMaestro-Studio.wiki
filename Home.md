@@ -1,31 +1,34 @@
 Welcome to the PixelMaestro Studio wiki!
 
 ## What is PixelMaestro Studio?
-PixelMaestro Studio is a Qt-based desktop application for the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro/). PixelMaestro Studio lets you control LED devices by creating your own animations, planning light shows, and more.
+PixelMaestro Studio is a desktop application for creating LED animations. It's based on the [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro/). PixelMaestro Studio lets you create your own animations, plan animated light shows, control USB devices, and more.
 
-To start using PixelMaestro Studio, see the [Getting Started](Getting-Started) guide. To learn more about the PixelMaestro library, see the [PixelMaestro Wiki](https://github.com/8bitbuddhist/PixelMaestro/wiki).
+To start using PixelMaestro Studio, see the [Getting Started](Getting-Started) guide. If you want to learn more about the PixelMaestro library, visit the [PixelMaestro Wiki](https://github.com/8bitbuddhist/PixelMaestro/wiki).
 
-## Running PixelMaestro Studio
+## FAQ
 
-### Windows
+**How do I connect my Arduino, Raspberry Pi, Teensy, etc?**
 
-To run PixelMaestro Studio in Windows, download and run the latest PixelMaestro_Studio.exe file from the releases page.
+Connect your device to your PC using USB, then follow the instructions under [Device Tab](Animation-Editor#device-tab).
 
-### Linux
+**When I click Connect, nothing happens/I get an error message!**
 
-To run PixelMaestro Studio on Linux, you need to install Qt version 5.9.1 or higher. On Ubuntu 18.04, run the following command to install Qt from the repositories:
+Make sure you have read and write access to the serial port that the device is connected on. Also, make sure the port isn't being used by another process.
 
-`$ sudo apt-get install qt5-default libqt5serialport5`
+**My device is connected, but when I upload a Cuefile or enable Live Updates, nothing happens!**
 
-If your distro doesn't provide a recent version of Qt, download and install the open source version of Qt from the [Qt website](https://www.qt.io/download).
+In your device's sketch, make sure you [enabled the CueController](https://github.com/8bitbuddhist/PixelMaestro/wiki/Cues#initializing-the-cuecontroller) and appropriate [CueHandlers](https://github.com/8bitbuddhist/PixelMaestro/wiki/Cues#enabling-cuehandlers). Read input from `serial::read()` to [CueController::read()](https://github.com/8bitbuddhist/PixelMaestro/wiki/Cues#running-cues) *before* running `Maestro::update()`.
 
-## Building PixelMaestro Studio
-### Build Requirements
-- QT 5.9.1 or higher with the QtSerialPort module
-- [PixelMaestro library](https://github.com/8bitbuddhist/PixelMaestro) (included as submodule)
+Also, try one of the [USB Arduino sketches](https://github.com/8bitbuddhist/PixelMaestro/blob/master/examples/arduino/NeoPixel/USB/USB.cpp).
 
-### Build Instructions
-1. Install Qt 5 with the QtSerialPort module
-2. Clone the repository to a folder on your computer
-3. Navigate to the newly created repository folder and use `git submodule init` and `git submodule update` to fetch the PixelMaestro core library.
-4. Open the `PixelMaestro_Studio.pro` file in Qt Creator, or use Qmake to build the project.
+**Changing the grid size in PixelMaestro Studio doesn't change the grid size on my device!**
+
+Changing the grid size reinitializes each individual pixel, which can cause problems on low-memory devices. To prevent this, there's a hard-coded block on the Cue that resizes Sections that prevents it from being sent to devices. If you need to resize your device's grid on-the-fly, you'll need to comment out or remove [this line](https://github.com/8bitbuddhist/PixelMaestro-Studio/blob/develop/src/widget/devicecontrolwidget.cpp#L30) and rebuild the project.
+
+**The app runs really slow at high resolutions!**
+
+All rendering is done on the CPU, and the amount of time needed increases as resolution increases. Try reducing the size of your grid, or don't do any local rendering at all by unchecking both display options in Preferences.
+
+**You should add X animation or Y feature!**
+
+Submit a pull request! :)
