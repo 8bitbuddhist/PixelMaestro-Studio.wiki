@@ -13,9 +13,9 @@ The Section tab is where you set [Section-specific](https://github.com/8bitbuddh
 
 ## Setting the Active Section
 
-To edit a Section or Layer, you must first set it as the *Active Section*. Most actions performed in the Animation Editor modify the Active Section. You can set a regular Section as the Active Section, or you can also set a Layer as the Active Section.
+To edit a Section or Layer, you must first set it as the *Active Section*. Most actions performed in the Animation Editor only affect the Active Section. If the Maestro is being displayed on screen, the Active Section will be shown with a white frame.
 
-In order to make a Layer active, you must first choose the base Section in the _Active Section_ drop-down menu. Then, select the Layer in the _Active Layer_ drop-down.
+You can also set a Layer as the Active Section. In order to make a Layer active, you must first select its base Section in the _Active Section_ drop-down menu. Then, select the Layer in the _Active Layer_ drop-down. Active Layers are shown with a light gray frame.
 
 For example, if `Section 1` is selected in the *Active Section* drop-down and *Base Section* is selected in the *Active Layer* drop-down, then any actions performed will affect the Section. If you select *Layer 1* in the *Active Layer* drop-down, then the Section's first Layer will become the Active Section.
 
@@ -35,7 +35,7 @@ _Mix Mode_ specifies the method used to render the Layer onto the Section. The _
 
 _Grid Size_ changes the horizontal and vertical dimensions of the Section. Dimensions are measured in individual pixels. The new dimensions automatically apply to all other components belonging to the Active Section including Layers, Canvases, and Animations.
 
-**Warning:** Increasing the grid size too high will cause high CPU usage. Start with a smaller resolution and gradually increase the number of pixels.
+**Warning:** PixelMaestro is CPU dependent, and high resolutions can lead to excessive CPU usage. If you're having performance problems, try reducing the grid size.
 
 _Scroll_ scrolls the contents of the Section across the grid. The boxes correspond to the X and Y axes respectively and indicate how much time it takes to complete a single scroll (in milliseconds) across each axis. For example, a value of `1000` in the first box means it takes 1000 milliseconds to scroll the Section once along the x axis. Making either number negative reverses the direction of the scroll.
 

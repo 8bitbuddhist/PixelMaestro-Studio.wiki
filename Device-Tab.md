@@ -1,11 +1,11 @@
 # Device Tab
 
-- [Device Tab](#device-tab)
-	- [Adding a Device](#adding-a-device)
-		- [Enabling Live Updates](#enabling-live-updates)
-		- [Mapping Sections](#mapping-sections)
-	- [Connecting to a Device](#connecting-to-a-device)
-	- [Uploading Cuefiles](#uploading-cuefiles)
+- [Device Tab](#Device-Tab)
+	- [Adding a Device](#Adding-a-Device)
+		- [Enabling Live Updates](#Enabling-Live-Updates)
+		- [Mapping Sections](#Mapping-Sections)
+	- [Connecting to a Device](#Connecting-to-a-Device)
+	- [Uploading Cuefiles](#Uploading-Cuefiles)
 
 The Device Tab lets you connect to and configure devices over USB. You can mirror actions performed in PixelMaestro Studio on multiple devices in real-time, or upload your entire Maestro configuration (known as a [_Cuefile_](https://github.com/8bitbuddhist/PixelMaestro/wiki/Cues)).
 
@@ -19,7 +19,7 @@ Before you can connect to a device, you first need to add it. Click the *Add* bu
 
 With Live Updates enabled, any actions you perform in the Animation Editor are automatically sent to the device in real-time. This essentially mirrors your Maestro to your device.
 
-For this to work, your device will need to be configured to receive and interpret Cues. For an example, see the [USB Arduino sketch](https://github.com/8bitbuddhist/PixelMaestro/blob/master/examples/arduino/NeoPixel/USB/USB.cpp) included in the PixelMaestro library.
+For this to work, your device will need to be configured to receive and interpret Cues. For an example, see the [USB Arduino sketch](https://github.com/8bitbuddhist/PixelMaestro/tree/master/examples/arduino/USB_Live) included in the PixelMaestro library.
 
 Check the *Live Updates* box to enable live updates. This also enables the Map Sections button, which is explained in the next section.
 
@@ -46,7 +46,7 @@ Once a device has been added, it appears in the device list. Disconnected device
 
 Live updates only send individual events to your devices. If you want to send your entire configuration (the Cuefile) at once, select a device and click the *Upload* button.
 
-In addition to sending all Cues at once, the Cuefile also sends two special flags: `ROMBEG` at the start of the Cuefile, and `ROMEND` at the end. In [this example sketch](https://github.com/8bitbuddhist/PixelMaestro/blob/develop/examples/arduino/NeoPixel/USB.cpp), these flags are used to write the Cuefile to EEPROM. The Arduino then reads the Cuefile from EEPROM the next time it boots. This lets you store your configuration on the device itself and persist it across reboots.
+On the device side, you can store this Cuefile long-term by writing it to EEPROM as shown in [this example sketch](https://github.com/8bitbuddhist/PixelMaestro/tree/master/examples/arduino/USB_EEPROM). The Arduino then reads the Cuefile from EEPROM the next time it boots. This lets you store your configuration on the device itself and persist it across reboots.
 
 Before uploading a Cuefile, select your device in the Device List. The *Size* text box shows the current size of the Cuefile in bytes. An Ardunio Uno can store a maximum of 2,048 bytes in EEPROM, and any Cuefile longer than this will be truncated. Click *Preview* to see the contents of the Cuefile, or click *Upload* to immediately begin uploading it. The progress bar shows how much of the Cue has been uploaded.
 
